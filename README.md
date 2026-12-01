@@ -25,9 +25,18 @@ This quick start is for local evaluation: it runs with in-memory data (reset on 
 
 ## What you need
 
-- Node.js 18 or newer (https://nodejs.org)
-- Docker Desktop or Docker Engine, only if you want live RDP / VNC / SSH.
-  Without Docker, Helix still opens in preview mode.
+Nothing has to be preinstalled — `start.sh` / `start.bat` will install what's missing:
+
+- **Node.js 18+**: installed automatically (via the distro's package manager on Linux,
+  Homebrew on macOS, `winget` on Windows) if not already present.
+- **Docker**, for live RDP/VNC/SSH: installed the same way when missing. Without it (or if
+  the daemon isn't running yet — Docker Desktop needs a one-time manual first launch on
+  macOS/Windows), Helix still opens in preview mode; the catalog and admin UI work, only
+  the live display tunnel is unavailable.
+
+If auto-install can't run on your system (no `sudo`, no package manager it recognizes, no
+`winget`), the script says so and points you at the manual install steps instead of just
+failing silently.
 
 ## Layout
 
