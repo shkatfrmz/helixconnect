@@ -173,11 +173,11 @@ export default function DisplayStage({
       const w = surface.width;
       const h = surface.height;
       t += 0.016;
-      gfx.fillStyle = "#030a24";
+      gfx.fillStyle = "#141312";
       gfx.fillRect(0, 0, w, h);
       if (conn.protocol === "ssh") drawTerminal(gfx, w, h, t);
       else drawDesktop(gfx, w, h, t, conn.protocol);
-      gfx.fillStyle = "rgba(151, 254, 237, 0.04)";
+      gfx.fillStyle = "rgba(58, 160, 240, 0.04)";
       for (let y = 0; y < h; y += 3) gfx.fillRect(0, y, w, 1);
       raf = requestAnimationFrame(draw);
     }
@@ -197,39 +197,39 @@ export default function DisplayStage({
 
 function drawDesktop(ctx: CanvasRenderingContext2D, w: number, h: number, t: number, protocol: string) {
   const g = ctx.createLinearGradient(0, 0, w, h);
-  g.addColorStop(0, "#0c2b63");
-  g.addColorStop(1, "#071952");
+  g.addColorStop(0, "#292827");
+  g.addColorStop(1, "#1b1a19");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = "#051340";
+  ctx.fillStyle = "#201f1e";
   ctx.fillRect(0, h - 42, w, 42);
-  ctx.fillStyle = "#97feed";
+  ctx.fillStyle = "#3aa0f0";
   ctx.fillRect(8, h - 34, 86, 26);
-  ctx.fillStyle = "#eafbf8";
-  ctx.font = "600 22px Inter, system-ui, sans-serif";
+  ctx.fillStyle = "#f3f2f1";
+  ctx.font = "600 22px 'Segoe UI', Inter, system-ui, sans-serif";
   ctx.fillText(protocol === "vnc" ? "Remote framebuffer" : "Remote desktop session", 24, 48);
-  ctx.font = "14px JetBrains Mono, monospace";
-  ctx.fillStyle = "#8fb9b6";
+  ctx.font = "14px 'Cascadia Code', 'JetBrains Mono', monospace";
+  ctx.fillStyle = "#c8c6c4";
   ctx.fillText("Helix display · preview", 24, 72);
   for (let i = 0; i < 6; i++) {
     const x = 40 + (i % 3) * 240;
     const y = 120 + Math.floor(i / 3) * 200;
-    ctx.fillStyle = "rgba(12, 43, 99, 0.92)";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
     ctx.fillRect(x, y, 210, 160);
-    ctx.strokeStyle = "rgba(151, 254, 237, 0.35)";
+    ctx.strokeStyle = "rgba(58, 160, 240, 0.35)";
     ctx.strokeRect(x, y, 210, 160);
-    ctx.fillStyle = "#97feed";
+    ctx.fillStyle = "#3aa0f0";
     ctx.fillRect(x + 16, y + 16, 28, 28);
-    ctx.fillStyle = "#eafbf8";
-    ctx.font = "600 16px Inter, system-ui, sans-serif";
+    ctx.fillStyle = "#f3f2f1";
+    ctx.font = "600 16px 'Segoe UI', Inter, system-ui, sans-serif";
     ctx.fillText(["Files", "Terminal", "Browser", "Notes", "Mail", "Settings"][i], x + 54, y + 36);
-    ctx.fillStyle = "#8fb9b6";
-    ctx.font = "12px JetBrains Mono, monospace";
+    ctx.fillStyle = "#c8c6c4";
+    ctx.font = "12px 'Cascadia Code', 'JetBrains Mono', monospace";
     ctx.fillText("preview window", x + 16, y + 80);
   }
   const mx = w * 0.55 + Math.sin(t) * 80;
   const my = h * 0.42 + Math.cos(t * 0.8) * 40;
-  ctx.fillStyle = "#eafbf8";
+  ctx.fillStyle = "#f3f2f1";
   ctx.beginPath();
   ctx.moveTo(mx, my);
   ctx.lineTo(mx + 14, my + 22);
@@ -240,10 +240,10 @@ function drawDesktop(ctx: CanvasRenderingContext2D, w: number, h: number, t: num
 }
 
 function drawTerminal(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
-  ctx.fillStyle = "#030a24";
+  ctx.fillStyle = "#141312";
   ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = "#97feed";
-  ctx.font = "15px JetBrains Mono, monospace";
+  ctx.fillStyle = "#3aa0f0";
+  ctx.font = "15px 'Cascadia Code', 'JetBrains Mono', monospace";
   const lines = [
     "helix@devbox:~$",
     "display client ready",

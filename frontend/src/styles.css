@@ -1,58 +1,66 @@
 :root {
-  --ink: #eafbf8;
-  --muted: #8fb9b6;
-  --paper: #071952;
-  --panel: #0c2b63;
-  --panel-2: #051340;
-  --panel-grad: #123876;
-  --line: rgba(53, 162, 159, 0.28);
-  --line-strong: rgba(53, 162, 159, 0.5);
-  --accent: #97feed;
-  --accent-ink: #071952;
-  --accent-2: #35a29f;
-  --accent-3: #0b666a;
-  --warn: #d9a441;
-  --bad: #e5534b;
-  --ok: #3fb968;
-  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.5);
-  --display: "Inter", system-ui, sans-serif;
-  --sans: "Inter", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
-  --radius: 8px;
-  --body-bg:
-    radial-gradient(1200px 680px at 88% -12%, rgba(53, 162, 159, 0.16), transparent 55%),
-    radial-gradient(900px 620px at -8% 104%, rgba(11, 102, 106, 0.2), transparent 52%),
-    linear-gradient(165deg, #0a2566 0%, #071952 42%, #051340 100%);
-  --topbar-bg: rgba(5, 16, 59, 0.92);
-  --soft-ink: #cfe9e6;
+  /* Fluent/Microsoft 365 "dark" theme — neutral charcoal surfaces, no color
+     tint, Microsoft blue as the only accent (matches Teams/Office dark mode,
+     rather than a branded navy). */
+  --ink: #f3f2f1;
+  --muted: #c8c6c4;
+  --paper: #201f1e;
+  --panel: #292827;
+  --panel-2: #201f1e;
+  --panel-grad: #2d2c2b;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --accent: #3aa0f0;
+  --accent-ink: #ffffff;
+  --accent-2: #62b4f2;
+  --accent-3: #1f7fc9;
+  --warn: #ffc83d;
+  --bad: #f1707b;
+  --ok: #6ccb5f;
+  --shadow-float: 0 8px 20px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --display: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  --sans: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  --mono: "Cascadia Code", "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --radius: 6px;
+  --body-bg: linear-gradient(180deg, #201f1e 0%, #1b1a19 100%);
+  --topbar-bg: rgba(32, 31, 30, 0.92);
+  --soft-ink: #cfd6db;
+  --wash-1: rgba(58, 160, 240, 0.06);
+  --wash-2: rgba(58, 160, 240, 0.12);
+  --wash-3: rgba(58, 160, 240, 0.2);
+  --dot: #8a8886;
+  --scrim: rgba(20, 19, 18, 0.82);
 }
 
 /* Light theme — applied only inside the authenticated console (Shell sets
    data-theme on <html>); the login screen always forces dark regardless,
    since it's unauthenticated and its background photo was tuned for dark. */
 :root[data-theme="light"] {
-  --ink: #0a2140;
-  --muted: #4d6b78;
-  --paper: #eef6f5;
+  /* Fluent/Microsoft 365 "light" theme — white cards on a near-white
+     canvas, Microsoft blue accent, Fluent's neutral/semantic color tokens. */
+  --ink: #201f1e;
+  --muted: #605e5c;
+  --paper: #faf9f8;
   --panel: #ffffff;
-  --panel-2: #f3f9f8;
-  --panel-grad: #e4f3f1;
-  --line: rgba(11, 102, 106, 0.18);
-  --line-strong: rgba(11, 102, 106, 0.32);
-  --accent: #0b666a;
+  --panel-2: #f3f2f1;
+  --panel-grad: #f7fbff;
+  --line: #edebe9;
+  --line-strong: #e1dfdd;
+  --accent: #0078d4;
   --accent-ink: #ffffff;
-  --accent-2: #0b666a;
-  --accent-3: #094f52;
-  --warn: #b5790a;
-  --bad: #c23b33;
-  --ok: #19875a;
-  --shadow-float: 0 16px 40px rgba(11, 25, 60, 0.12);
-  --body-bg:
-    radial-gradient(1200px 680px at 88% -12%, rgba(11, 102, 106, 0.08), transparent 55%),
-    radial-gradient(900px 620px at -8% 104%, rgba(53, 162, 159, 0.1), transparent 52%),
-    linear-gradient(165deg, #f7fbfa 0%, #eef6f5 100%);
-  --topbar-bg: rgba(255, 255, 255, 0.85);
-  --soft-ink: #2d5a57;
+  --accent-2: #106ebe;
+  --accent-3: #005a9e;
+  --warn: #9d5d00;
+  --bad: #a4262c;
+  --ok: #107c10;
+  --shadow-float: 0 8px 16px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+  --body-bg: linear-gradient(180deg, #ffffff 0%, #faf9f8 100%);
+  --topbar-bg: rgba(255, 255, 255, 0.95);
+  --soft-ink: #484644;
+  --wash-1: rgba(0, 120, 212, 0.05);
+  --wash-2: rgba(0, 120, 212, 0.08);
+  --wash-3: rgba(0, 120, 212, 0.13);
+  --dot: #a19f9d;
 }
 
 * { box-sizing: border-box; }
@@ -104,9 +112,9 @@ select:focus { outline: none; border-color: var(--accent); }
   border-radius: 50%;
   display: block;
 }
-.traffic .c { background: #4a5261; }
-.traffic .m { background: #4a5261; }
-.traffic .x { background: #4a5261; }
+.traffic .c { background: var(--dot); }
+.traffic .m { background: var(--dot); }
+.traffic .x { background: var(--dot); }
 .win-title {
   font-family: var(--mono);
   font-size: 11px;
@@ -125,8 +133,8 @@ select:focus { outline: none; border-color: var(--accent); }
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(151, 254, 237, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(151, 254, 237, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(90, 170, 230, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 170, 230, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(circle at 24% 38%, black, transparent 68%);
   pointer-events: none;
@@ -153,8 +161,8 @@ select:focus { outline: none; border-color: var(--accent); }
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(180deg, rgba(7, 25, 82, 0.32) 0%, rgba(7, 25, 82, 0.72) 65%, rgba(7, 25, 82, 0.93) 100%),
-    linear-gradient(90deg, rgba(7, 25, 82, 0.4) 0%, rgba(7, 25, 82, 0.05) 45%, rgba(7, 25, 82, 0.65) 100%),
+    linear-gradient(180deg, rgba(32, 31, 30, 0.32) 0%, rgba(32, 31, 30, 0.72) 65%, rgba(32, 31, 30, 0.93) 100%),
+    linear-gradient(90deg, rgba(32, 31, 30, 0.4) 0%, rgba(32, 31, 30, 0.05) 45%, rgba(32, 31, 30, 0.65) 100%),
     url("/images/login-datacenter.jpg");
   background-size: cover;
   background-position: center;
@@ -337,10 +345,10 @@ select:focus { outline: none; border-color: var(--accent); }
   border-radius: 6px;
   font-size: 14px;
 }
-.topbar nav a:hover { color: var(--ink); background: rgba(151, 254, 237, 0.08); }
+.topbar nav a:hover { color: var(--ink); background: var(--wash-2); }
 .topbar nav a.active {
   color: var(--ink);
-  background: rgba(151, 254, 237, 0.14);
+  background: var(--wash-3);
 }
 .who { display: flex; align-items: center; gap: 10px; }
 .theme-toggle { width: auto; padding: 8px 11px; font-size: 15px; line-height: 1; }
@@ -402,7 +410,7 @@ select:focus { outline: none; border-color: var(--accent); }
   gap: 10px;
   transition: border-color 0.12s ease, background-color 0.12s ease;
 }
-.blade:hover { border-color: var(--line-strong); background: #0f3070; }
+.blade:hover { border-color: var(--line-strong); background: var(--wash-1); }
 .blade header { display: flex; justify-content: space-between; align-items: center; }
 .proto {
   font-family: var(--mono);
@@ -412,8 +420,8 @@ select:focus { outline: none; border-color: var(--accent); }
   border: 1px solid var(--line);
   border-radius: 999px;
 }
-.proto.rdp { color: #6fb4e0; }
-.proto.vnc { color: #d9a441; }
+.proto.rdp { color: #1a86c7; }
+.proto.vnc { color: var(--warn); }
 .proto.ssh { color: var(--accent); }
 .status { font-size: 12px; font-family: var(--sans); font-weight: 500; }
 .status.online { color: var(--ok); }
@@ -512,8 +520,8 @@ select:focus { outline: none; border-color: var(--accent); }
   border-radius: 6px;
   cursor: pointer;
 }
-.conn-tree-item:hover:not(:disabled) { background: rgba(151, 254, 237, 0.08); }
-.conn-tree-item.active { background: rgba(151, 254, 237, 0.16); color: var(--accent); }
+.conn-tree-item:hover:not(:disabled) { background: var(--wash-2); }
+.conn-tree-item.active { background: var(--wash-3); color: var(--accent); }
 .conn-tree-item:disabled { opacity: 0.4; cursor: not-allowed; }
 .conn-tree-item .dot {
   width: 7px;
@@ -555,11 +563,11 @@ select:focus { outline: none; border-color: var(--accent); }
   font-family: var(--mono);
   font-size: 11px;
   color: var(--muted);
-  background: #081a47;
+  background: #1b1a19;
 }
 .bezel-chrome { border-bottom: 1px solid var(--line); gap: 12px; }
 .live-dot { color: var(--accent); letter-spacing: 0.02em; }
-.viewport { position: relative; flex: 1; background: #030a24; overflow: hidden; }
+.viewport { position: relative; flex: 1; background: #141312; overflow: hidden; }
 .viewport canvas { width: 100%; height: 100%; display: block; object-fit: contain; }
 .osd {
   position: absolute;
@@ -570,7 +578,7 @@ select:focus { outline: none; border-color: var(--accent); }
   font-family: var(--mono);
   font-size: 11px;
   color: var(--accent);
-  background: rgba(5, 16, 59, 0.82);
+  background: var(--scrim);
   padding: 6px 10px;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -657,7 +665,7 @@ select:focus { outline: none; border-color: var(--accent); }
 .admin-tabs button:hover { color: var(--ink); }
 .admin-tabs button.active { color: var(--accent); border-bottom-color: var(--accent-2); }
 .audit-filters { margin-bottom: 14px; }
-.audit-row-warn td { color: #ffb4a8; }
+.audit-row-warn td { color: var(--bad); }
 
 .admin-grid {
   display: grid;
@@ -669,13 +677,13 @@ select:focus { outline: none; border-color: var(--accent); }
 .panel table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .panel th, .panel td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
 .panel th { color: var(--muted); font-weight: 600; font-size: 11px; letter-spacing: 0.03em; font-family: var(--sans); }
-.panel tbody tr:hover td { background: rgba(151, 254, 237, 0.04); }
+.panel tbody tr:hover td { background: var(--wash-1); }
 
 .session.is-fs .bezel { min-height: 100vh; border-radius: 0; }
 .modal-back {
   position: fixed;
   inset: 0;
-  background: rgba(3, 9, 36, 0.8);
+  background: var(--scrim);
   display: grid;
   place-items: center;
   z-index: 20;
@@ -738,7 +746,7 @@ select:focus { outline: none; border-color: var(--accent); }
 .join-status-photo {
   height: 180px;
   background-image:
-    linear-gradient(180deg, rgba(7, 25, 82, 0.15) 0%, rgba(7, 25, 82, 0.92) 100%),
+    linear-gradient(180deg, rgba(32, 31, 30, 0.15) 0%, rgba(32, 31, 30, 0.92) 100%),
     url("https://images.pexels.com/photos/4486718/pexels-photo-4486718.jpeg?auto=compress&cs=tinysrgb&w=1200");
   background-size: cover;
   background-position: center;
@@ -759,7 +767,7 @@ select:focus { outline: none; border-color: var(--accent); }
   height: 84px;
   border-radius: 10px;
   background-image:
-    linear-gradient(165deg, rgba(7, 25, 82, 0.2), rgba(7, 25, 82, 0.6)),
+    linear-gradient(165deg, rgba(32, 31, 30, 0.2), rgba(32, 31, 30, 0.6)),
     url("https://images.pexels.com/photos/4864249/pexels-photo-4864249.jpeg?auto=compress&cs=tinysrgb&w=300");
   background-size: cover;
   background-position: center;
@@ -767,7 +775,7 @@ select:focus { outline: none; border-color: var(--accent); }
 }
 .empty-row-photo-alt {
   background-image:
-    linear-gradient(165deg, rgba(7, 25, 82, 0.2), rgba(7, 25, 82, 0.6)),
+    linear-gradient(165deg, rgba(32, 31, 30, 0.2), rgba(32, 31, 30, 0.6)),
     url("https://images.pexels.com/photos/5073493/pexels-photo-5073493.jpeg?auto=compress&cs=tinysrgb&w=300");
 }
 .row-actions { display: flex; gap: 8px; justify-content: flex-end; }
@@ -800,7 +808,7 @@ select:focus { outline: none; border-color: var(--accent); }
   display: grid;
   place-content: center;
   gap: 12px;
-  background: rgba(3, 9, 36, 0.82);
+  background: var(--scrim);
   text-align: center;
 }
 .osk {
